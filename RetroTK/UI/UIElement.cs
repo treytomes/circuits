@@ -16,7 +16,7 @@ namespace RetroTK.UI;
 /// UI element position and size is measured in tiles.
 /// The PixelBounds property will convert to virtual display pixels for things like mouse hover check.
 /// </summary>
-class UIElement : Disposable, IGameComponent, INotifyPropertyChanged, IEventHandler
+public class UIElement : Disposable, IGameComponent, INotifyPropertyChanged, IEventHandler
 {
 	#region Subjects
 

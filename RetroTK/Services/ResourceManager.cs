@@ -7,7 +7,7 @@ namespace RetroTK.Services;
 /// <summary>
 /// Manages the loading and caching of game resources.
 /// </summary>
-public class ResourceManager : IResourceManager, IDisposable
+class ResourceManager : IResourceManager, IDisposable
 {
 	#region Fields
 

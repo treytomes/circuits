@@ -5,7 +5,7 @@ namespace RetroTK.Services;
 /// <summary>
 /// Provides a central event dispatching mechanism for the application.
 /// </summary>
-public class EventBus : IEventBus
+class EventBus : IEventBus
 {
 	#region Fields  
 

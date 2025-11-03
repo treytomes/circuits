@@ -81,8 +81,9 @@ class Shader : IDisposable
 		if (string.IsNullOrEmpty(path))
 			throw new ArgumentNullException(nameof(path), "Path cannot be null or empty.");
 
+		Directory.SetCurrentDirectory(AppContext.BaseDirectory);
 		if (!File.Exists(path))
-			throw new FileNotFoundException("Shader file not found.", path);
+			throw new FileNotFoundException($"Shader file not found: {path}", path);
 
 		try
 		{

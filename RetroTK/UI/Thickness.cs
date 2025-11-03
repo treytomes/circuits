@@ -1,6 +1,6 @@
 namespace RetroTK.UI;
 
-class Thickness
+public class Thickness
 {
 	public Thickness(float uniformSize)
 	{

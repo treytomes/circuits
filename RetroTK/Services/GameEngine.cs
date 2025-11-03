@@ -4,10 +4,10 @@ using RetroTK.States;
 using RetroTK.UI;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using OpenTK.Mathematics;
 using OpenTK.Windowing.Common;
 using OpenTK.Windowing.Desktop;
 using System.ComponentModel;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace RetroTK.Services;
 
@@ -15,6 +15,7 @@ class GameEngine : IGameEngine, IDisposable
 {
 	#region Fields
 
+	private readonly IServiceProvider _serviceProvider;
 	private readonly AppSettings _settings;
 	private readonly IResourceManager _resourceManager;
 	private readonly IEventBus _eventBus;
@@ -32,6 +33,7 @@ class GameEngine : IGameEngine, IDisposable
 	#region Constructors
 
 	public GameEngine(
+		IServiceProvider serviceProvider,
 		GameWindow window,
 		IOptions<AppSettings> settings,
 		IResourceManager resourceManager,
@@ -41,6 +43,7 @@ class GameEngine : IGameEngine, IDisposable
 		IGameStateManager stateManager,
 		ILogger<GameEngine> logger)
 	{
+		_serviceProvider = serviceProvider;
 		_window = window;
 		_settings = settings.Value;
 		_resourceManager = resourceManager;
@@ -55,12 +58,13 @@ class GameEngine : IGameEngine, IDisposable
 
 	#region Methods
 
-	public async Task RunAsync(IGameState initialState, CancellationToken cancellationToken = default)
+	public async Task RunAsync<TGameState>(CancellationToken cancellationToken = default)
+		where TGameState : IGameState
 	{
 		try
 		{
 			SetupWindowEvents();
-			InitializeResources(initialState);
+			InitializeResources<TGameState>();
 
 			// Register a cancellation handler  
 			cancellationToken.Register(() => _window?.Close());
@@ -76,7 +80,8 @@ class GameEngine : IGameEngine, IDisposable
 		}
 	}
 
-	private void InitializeResources(IGameState initialState)
+	private void InitializeResources<TGameState>()
+		where TGameState : IGameState
 	{
 		_resourceManager.Register<Image, ImageLoader>();
 
@@ -84,6 +89,8 @@ class GameEngine : IGameEngine, IDisposable
 		_mouseCursor.Load();
 
 		_stateManager.Load();
+
+		var initialState = _serviceProvider.GetRequiredService<TGameState>();
 		_stateManager.EnterState(initialState);
 	}
 

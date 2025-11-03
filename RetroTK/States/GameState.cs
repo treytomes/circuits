@@ -11,7 +11,7 @@ namespace RetroTK.States;
 /// Base class for all game states that can be managed by the GameStateManager.
 /// Provides common functionality for UI management and state transitions.
 /// </summary>
-abstract class GameState : Disposable, IGameState
+public abstract class GameState : Disposable, IGameState
 {
 	#region Fields
 
