@@ -1,6 +1,8 @@
+using RetroTK.States;
+
 namespace RetroTK.Services;
 
 public interface IGameEngine
 {
-	Task RunAsync(CancellationToken cancellationToken = default);
+	Task RunAsync(IGameState initialState, CancellationToken cancellationToken = default);
 }

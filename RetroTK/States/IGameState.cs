@@ -2,7 +2,7 @@ using RetroTK.Events;
 
 namespace RetroTK.States;
 
-interface IGameState : IDisposable, IGameComponent, IEventHandler
+public interface IGameState : IDisposable, IGameComponent, IEventHandler
 {
 	/// <summary>
 	/// Gets an observable sequence of state transition requests.

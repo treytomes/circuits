@@ -1,6 +1,6 @@
 namespace RetroTK.Gfx;
 
-readonly struct Color : IEquatable<Color>
+public readonly struct Color : IEquatable<Color>
 {
 	#region Fields
 

@@ -5,7 +5,7 @@ namespace RetroTK.Gfx;
 /// <summary>
 /// Generate a palette with 6 increments each of red, green, and blue.
 /// </summary>
-class Palette : IReadOnlyList<Color>, IDisposable
+public class Palette : IReadOnlyList<Color>, IDisposable
 {
 	#region Constants
 

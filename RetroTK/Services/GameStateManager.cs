@@ -17,11 +17,11 @@ class GameStateManager : Disposable, IGameStateManager
 	#region Fields
 
 	private readonly ILogger<GameStateManager> _logger;
-	private readonly Stack<GameState> _states = new();
-	private readonly Dictionary<GameState, IDisposable> _stateSubscriptions = new();
+	private readonly Stack<IGameState> _states = new();
+	private readonly Dictionary<IGameState, IDisposable> _stateSubscriptions = new();
 	private readonly ReaderWriterLockSlim _stateLock = new(LockRecursionPolicy.SupportsRecursion);
 	private readonly Subject<StateTransitionEventArgs> _stateTransitionSubject = new();
-	private GameState? _currentState;
+	private IGameState? _currentState;
 	private bool _isInitialized;
 
 	#endregion
@@ -76,7 +76,7 @@ class GameStateManager : Disposable, IGameStateManager
 	/// <summary>
 	/// Gets the currently active game state.
 	/// </summary>
-	public GameState? CurrentState
+	public IGameState? CurrentState
 	{
 		get
 		{
@@ -176,7 +176,7 @@ class GameStateManager : Disposable, IGameStateManager
 	/// <param name="state">The state to enter.</param>
 	/// <exception cref="ArgumentNullException">Thrown when state is null.</exception>
 	/// <exception cref="InvalidOperationException">Thrown when the state is already in the stack.</exception>
-	public void EnterState(GameState state)
+	public void EnterState(IGameState state)
 	{
 		ThrowIfDisposed();
 
@@ -185,7 +185,7 @@ class GameStateManager : Disposable, IGameStateManager
 			throw new ArgumentNullException(nameof(state));
 		}
 
-		GameState? previousState = null;
+		IGameState? previousState = null;
 		IDisposable? subscription = null;
 
 		try
@@ -286,8 +286,8 @@ class GameStateManager : Disposable, IGameStateManager
 
 		try
 		{
-			GameState? stateToLeave = null;
-			GameState? nextState = null;
+			IGameState? stateToLeave = null;
+			IGameState? nextState = null;
 
 			_stateLock.EnterWriteLock();
 			try
@@ -392,7 +392,7 @@ class GameStateManager : Disposable, IGameStateManager
 	/// </summary>
 	/// <param name="depth">The depth to peek at (0 is the top).</param>
 	/// <returns>The state at the specified depth, or null if the depth is invalid.</returns>
-	public GameState? PeekState(int depth = 0)
+	public IGameState? PeekState(int depth = 0)
 	{
 		ThrowIfDisposed();
 
@@ -462,7 +462,7 @@ class GameStateManager : Disposable, IGameStateManager
 	{
 		ThrowIfDisposed();
 
-		GameState? stateToRender;
+		IGameState? stateToRender;
 
 		_stateLock.EnterReadLock();
 		try
@@ -485,7 +485,7 @@ class GameStateManager : Disposable, IGameStateManager
 	{
 		ThrowIfDisposed();
 
-		GameState? stateToUpdate;
+		IGameState? stateToUpdate;
 
 		_stateLock.EnterReadLock();
 		try

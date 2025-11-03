@@ -6,7 +6,7 @@ namespace RetroTK.Services;
 interface IGameStateManager : IGameComponent, IEventHandler, IDisposable
 {
 	bool HasState { get; }
-	GameState? CurrentState { get; }
-	void EnterState(GameState state);
+	IGameState? CurrentState { get; }
+	void EnterState(IGameState state);
 	bool LeaveState();
 }

@@ -5,7 +5,7 @@ namespace RetroTK.Gfx;
 /// <summary>
 /// An image is filled with palette-indexed pixel data.
 /// </summary>
-class Image : IImage<Image, byte>
+public class Image : IImage<Image, byte>
 {
 	#region Constants
 

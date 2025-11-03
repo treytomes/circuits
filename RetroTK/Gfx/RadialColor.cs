@@ -2,7 +2,7 @@ using OpenTK.Mathematics;
 
 namespace RetroTK.Gfx;
 
-readonly struct RadialColor : IEquatable<RadialColor>
+public readonly struct RadialColor : IEquatable<RadialColor>
 {
 	#region Fields
 

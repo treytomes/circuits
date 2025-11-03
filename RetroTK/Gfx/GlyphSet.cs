@@ -5,7 +5,7 @@ namespace RetroTK.Gfx;
 /// <summary>
 /// A larger image that has been diced up into a list of smaller images.
 /// </summary>
-class GlyphSet<TImage> : IReadOnlyList<TImage>
+public class GlyphSet<TImage> : IReadOnlyList<TImage>
 	where TImage : IImage<TImage>
 {
 	#region Fields

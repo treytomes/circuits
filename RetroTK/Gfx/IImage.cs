@@ -1,6 +1,6 @@
 namespace RetroTK.Gfx;
 
-interface IImage<TImage>
+public interface IImage<TImage>
 	where TImage : IImage<TImage>
 {
 	int Width { get; }
@@ -13,7 +13,7 @@ interface IImage<TImage>
 	TImage Scale(int factor);
 }
 
-interface IImage<TImage, TPixel> : IImage<TImage>
+public interface IImage<TImage, TPixel> : IImage<TImage>
 	where TImage : IImage<TImage, TPixel>
 {
 	TPixel this[int x, int y] { get; set; }

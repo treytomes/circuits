@@ -2,7 +2,7 @@ using OpenTK.Mathematics;
 
 namespace RetroTK.Gfx;
 
-interface IRenderingContext : IDisposable
+public interface IRenderingContext : IDisposable
 {
 	/// <summary>  
 	/// Gets the width of the rendering context in pixels.  

@@ -2,7 +2,7 @@ using OpenTK.Mathematics;
 
 namespace RetroTK.Gfx;
 
-class BitmapRef : IImageRef
+public class BitmapRef : IImageRef
 {
 	private Bitmap _bitmap;
 	private byte _foregroundColor;

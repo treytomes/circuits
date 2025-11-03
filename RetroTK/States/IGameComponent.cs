@@ -1,6 +1,6 @@
 namespace RetroTK.States;
 
-interface IGameComponent
+public interface IGameComponent
 {
 	void Load();
 	void Unload();

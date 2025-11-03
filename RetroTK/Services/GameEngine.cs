@@ -55,12 +55,12 @@ class GameEngine : IGameEngine, IDisposable
 
 	#region Methods
 
-	public async Task RunAsync(CancellationToken cancellationToken = default)
+	public async Task RunAsync(IGameState initialState, CancellationToken cancellationToken = default)
 	{
 		try
 		{
 			SetupWindowEvents();
-			InitializeResources();
+			InitializeResources(initialState);
 
 			// Register a cancellation handler  
 			cancellationToken.Register(() => _window?.Close());
@@ -76,7 +76,7 @@ class GameEngine : IGameEngine, IDisposable
 		}
 	}
 
-	private void InitializeResources()
+	private void InitializeResources(IGameState initialState)
 	{
 		_resourceManager.Register<Image, ImageLoader>();
 
@@ -84,7 +84,7 @@ class GameEngine : IGameEngine, IDisposable
 		_mouseCursor.Load();
 
 		_stateManager.Load();
-		_stateManager.EnterState(new MainMenuState(_resourceManager, _renderingContext));
+		_stateManager.EnterState(initialState);
 	}
 
 	private void SetupWindowEvents()

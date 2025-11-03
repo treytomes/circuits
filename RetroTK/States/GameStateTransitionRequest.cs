@@ -3,7 +3,7 @@ namespace RetroTK.States;
 /// <summary>
 /// Represents a request to transition between game states.
 /// </summary>
-class GameStateTransitionRequest(TransitionType type, GameState? targetState)
+public class GameStateTransitionRequest(TransitionType type, IGameState? targetState)
 {
 	/// <summary>
 	/// Gets the type of transition requested.
@@ -13,5 +13,5 @@ class GameStateTransitionRequest(TransitionType type, GameState? targetState)
 	/// <summary>
 	/// Gets the target state for the transition, if applicable.
 	/// </summary>
-	public GameState? TargetState => targetState;
+	public IGameState? TargetState => targetState;
 }

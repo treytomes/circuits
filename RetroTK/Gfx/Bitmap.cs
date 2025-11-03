@@ -7,7 +7,7 @@ namespace RetroTK.Gfx;
 /// 
 /// You can build one from an Image.  Black pixels are false, non-black are true.
 /// </summary>
-class Bitmap : IImage<Bitmap, bool>
+public class Bitmap : IImage<Bitmap, bool>
 {
 	#region Constants
 

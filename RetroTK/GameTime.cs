@@ -1,6 +1,6 @@
 namespace RetroTK;
 
-struct GameTime
+public struct GameTime
 {
 	public readonly TimeSpan TotalTime;
 	public readonly TimeSpan ElapsedTime;
