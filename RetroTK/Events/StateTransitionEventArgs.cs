@@ -1,6 +1,6 @@
 using RetroTK.States;
 
-namespace Critters.Events;
+namespace RetroTK.Events;
 
 /// <summary>  
 /// Provides data for the StateTransitioned event, which occurs after a transition has completed.
