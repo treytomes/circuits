@@ -1,6 +1,6 @@
 using System.Reactive.Subjects;
 
-namespace Critters.Core;
+namespace RetroTK.Core;
 
 /// <summary>
 /// Provides a base implementation for disposable objects with proper resource cleanup
