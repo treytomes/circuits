@@ -1,6 +1,6 @@
 namespace RetroTK;
 
-static class ArrayExtensions
+public static class ArrayExtensions
 {
 	public static double[,] ToArray(this double[,] @this)
 	{

@@ -1,7 +1,5 @@
-using System;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
-using System.Runtime.CompilerServices;
 using RetroTK.Core;
 using RetroTK.Gfx;
 using RetroTK.Services;
@@ -9,13 +7,13 @@ using OpenTK.Mathematics;
 
 namespace RetroTK.UI;
 
-interface IStringProvider
+public interface IStringProvider
 {
 	string GetText();
 	IObservable<string> TextChanged { get; }
 }
 
-class ConstantStringProvider : IStringProvider
+public class ConstantStringProvider : IStringProvider
 {
 	private readonly string _text;
 	private readonly Subject<string> _textChanged = new();
@@ -31,7 +29,7 @@ class ConstantStringProvider : IStringProvider
 	public override string ToString() => _text;
 }
 
-class FuncStringProvider : Disposable, IStringProvider
+public class FuncStringProvider : Disposable, IStringProvider
 {
 	private readonly Func<string> _func;
 	private readonly Subject<string> _textChanged = new();
@@ -66,7 +64,7 @@ class FuncStringProvider : Disposable, IStringProvider
 	}
 }
 
-static class StringProvider
+public static class StringProvider
 {
 	public static IStringProvider From(object? text)
 	{
@@ -76,7 +74,7 @@ static class StringProvider
 	}
 }
 
-class Label : UIElement
+public class Label : UIElement
 {
 	#region Fields
 

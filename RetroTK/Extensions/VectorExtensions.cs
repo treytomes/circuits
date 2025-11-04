@@ -2,7 +2,7 @@ using OpenTK.Mathematics;
 
 namespace RetroTK;
 
-static class VectorExtensions
+public static class VectorExtensions
 {
 	public static Vector2 Ceiling(this Vector2 @this)
 	{

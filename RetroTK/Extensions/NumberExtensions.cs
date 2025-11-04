@@ -1,6 +1,6 @@
 namespace RetroTK;
 
-static class NumberExtensions
+public static class NumberExtensions
 {
 	public static float Fract(this float @this)
 	{

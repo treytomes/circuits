@@ -12,7 +12,7 @@ using OpenTK.Windowing.GraphicsLibraryFramework;
 
 namespace RetroTK.UI;
 
-class Button : UIElement, IButton
+public class Button : UIElement, IButton
 {
 	#region Constants
 

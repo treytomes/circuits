@@ -3,7 +3,7 @@ using Newtonsoft.Json;
 
 namespace RetroTK;
 
-static class ObjectExtensions
+public static class ObjectExtensions
 {
 	public static string Dump(this object @this)
 	{

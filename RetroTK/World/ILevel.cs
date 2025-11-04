@@ -7,7 +7,7 @@ namespace RetroTK.World;
 /// <summary>
 /// Defines the interface for a game level composed of multiple chunks of tiles.
 /// </summary>
-interface ILevel : IDisposable
+public interface ILevel : IDisposable
 {
 	#region Properties
 
