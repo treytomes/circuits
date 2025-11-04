@@ -321,7 +321,7 @@ class MainState : GameState
 
 			// Example: Toggle between grass and water when clicking.
 			var currentTile = _level.GetTile(tileX, tileY);
-			int newTileId = currentTile.IsEmpty || currentTile.TileId == TileRepo.DIRT_ID
+			var newTileId = currentTile.IsEmpty || currentTile.TileId == TileRepo.DIRT_ID
 				? TileRepo.GRASS_ID
 				: TileRepo.ROCK_ID;
 
