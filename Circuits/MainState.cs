@@ -7,7 +7,7 @@ using OpenTK.Windowing.Common;
 
 namespace Circuits.States;
 
-class RasterGraphicsTestState : GameState
+class MainState : GameState
 {
 	#region Fields
 
@@ -18,7 +18,7 @@ class RasterGraphicsTestState : GameState
 
 	#region Constructors
 
-	public RasterGraphicsTestState(IResourceManager resources, IRenderingContext rc)
+	public MainState(IResourceManager resources, IRenderingContext rc)
 		: base(resources, rc)
 	{
 	}

@@ -1,17 +1,11 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using Circuits.States;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
-using System.CommandLine;
-using RetroTK.Services;
-using RetroTK.IO;
-using RetroTK.Gfx;
-using OpenTK.Mathematics;
-using OpenTK.Windowing.Desktop;
-using OpenTK.Windowing.Common;
-using Circuits.States;
 using RetroTK;
+using RetroTK.Services;
+using System.CommandLine;
 
 namespace Circuits;
 
@@ -19,7 +13,7 @@ class Program
 {
 	static async Task<int> Main(string[] args)
 	{
-		// Define command-line options
+		// Define command-line options.
 		var configFileOption = new Option<string>(
 			name: "--config",
 			description: "Path to the configuration file",
@@ -41,7 +35,7 @@ class Program
 			name: "--height",
 			description: "Window height in pixels");
 
-		// Create root command
+		// Create root command.
 		var rootCommand = new RootCommand("Critters Game");
 		rootCommand.AddOption(configFileOption);
 		rootCommand.AddOption(debugOption);
@@ -49,14 +43,14 @@ class Program
 		rootCommand.AddOption(widthOption);
 		rootCommand.AddOption(heightOption);
 
-		// Set handler for processing the command
+		// Set handler for processing the command.
 		rootCommand.SetHandler(async (configFile, debug, fullscreen, width, height) =>
 			{
 				await RunGameAsync(configFile, debug, fullscreen, width, height);
 			},
 			configFileOption, debugOption, fullscreenOption, widthOption, heightOption);
 
-		// Parse the command line
+		// Parse the command line.
 		return await rootCommand.InvokeAsync(args);
 	}
 
@@ -64,11 +58,11 @@ class Program
 	{
 		try
 		{
-			// Build host with DI container
+			// Build host with DI container.
 			using var host = CreateHostBuilder(configFile, debug, fullscreen, width, height).Build();
 
-			// Start the game
-			await host.Services.GetRequiredService<IGameEngine>().RunAsync<RasterGraphicsTestState>();
+			// Start the game.
+			await host.Services.GetRequiredService<IGameEngine>().RunAsync<MainState>();
 		}
 		catch (Exception ex)
 		{
@@ -87,7 +81,7 @@ class Program
 				config.SetBasePath(AppContext.BaseDirectory);
 				config.AddJsonFile(configFile, optional: false, reloadOnChange: false);
 
-				// Add command line overrides
+				// Add command line overrides.
 				var commandLineConfig = new Dictionary<string, string?>();
 				if (debug)
 				{
@@ -113,7 +107,7 @@ class Program
 				logging.ClearProviders();
 				logging.AddConsole();
 
-				// Set minimum log level based on debug setting
+				// Set minimum log level based on debug setting.
 				var debugEnabled = hostContext.Configuration.GetValue<bool>("Debug");
 				if (debugEnabled)
 				{
@@ -126,13 +120,13 @@ class Program
 			})
 			.ConfigureServices((hostContext, services) =>
 			{
-				// Register configuration
+				// Register configuration.
 				services.Configure<AppSettings>(hostContext.Configuration);
 
 				services.AddRetroTK();
 
 				// Register game states.
-				services.AddTransient<RasterGraphicsTestState>();
+				services.AddTransient<MainState>();
 			});
 	}
 }

@@ -324,28 +324,27 @@ public class Level : Disposable, ILevel
 		if (tiles == null) throw new ArgumentNullException(nameof(tiles));
 		if (camera == null) throw new ArgumentNullException(nameof(camera));
 
-		// Calculate visible tile range in world coordinates
+		// Calculate visible tile range in world coordinates.
 		var viewportHalfSize = rc.ViewportSize / 2;
 		var startWorldPos = (camera.Position - viewportHalfSize).Floor();
 		var endWorldPos = (camera.Position + viewportHalfSize).Ceiling();
 
-		// Convert to tile coordinates and add padding
+		// Convert to tile coordinates and add padding.
 		var startTilePos = (startWorldPos / _tileSize).Floor() - Vector2.One;
 		var endTilePos = (endWorldPos / _tileSize).Ceiling() + Vector2.One;
 
-		// Render visible tiles
-		for (int tileY = (int)startTilePos.Y; tileY <= (int)endTilePos.Y; tileY++)
+		// Render visible tiles.
+		for (var tileY = (int)startTilePos.Y; tileY <= (int)endTilePos.Y; tileY++)
 		{
-			for (int tileX = (int)startTilePos.X; tileX <= (int)endTilePos.X; tileX++)
+			for (var tileX = (int)startTilePos.X; tileX <= (int)endTilePos.X; tileX++)
 			{
 				var tileRef = GetTile(tileX, tileY);
-				if (tileRef.IsEmpty)
-					continue;
+				if (tileRef.IsEmpty) continue;
 
 				var worldPos = new Vector2(tileX * _tileSize, tileY * _tileSize);
 				var screenPos = camera.WorldToScreen(worldPos).Floor();
 
-				// Render the tile at the correct screen position
+				// Render the tile at the correct screen position.
 				tiles.Get(tileRef.TileId)?.Render(rc, screenPos);
 			}
 		}

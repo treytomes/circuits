@@ -5,6 +5,6 @@ namespace RetroTK.World;
 public interface ITileRepo
 {
 	void Load(IResourceManager resources);
-	Tile Get(int id);
-	Tile Get(TileRef tileRef);
+	ITile Get(int id);
+	ITile Get(TileRef tileRef);
 }

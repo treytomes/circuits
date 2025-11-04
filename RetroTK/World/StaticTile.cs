@@ -3,22 +3,30 @@ using OpenTK.Mathematics;
 
 namespace RetroTK.World;
 
-public class Tile
+/// <summary>
+/// Represents a tile that will always render as a single image.
+/// </summary>
+public class StaticTile : ITile
 {
 	#region Fields
 
-	public readonly int Id;
 	private readonly IImageRef _image;
 
 	#endregion
 
 	#region Constructors
 
-	public Tile(int id, IImageRef image)
+	public StaticTile(int id, IImageRef image)
 	{
 		Id = id;
 		_image = image;
 	}
+
+	#endregion
+
+	#region Properties
+
+	public int Id { get; }
 
 	#endregion
 
