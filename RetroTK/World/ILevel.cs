@@ -106,6 +106,38 @@ public interface ILevel : IDisposable
 	TileRef GetTile(int worldX, int worldY);
 
 	/// <summary>
+	/// Sets a tile metadata at the specified world position.
+	/// </summary>
+	/// <param name="worldPosition">The position in world coordinates.</param>
+	/// <param name="data">The data value to set.</param>
+	/// <returns>True if the tile metadata  was set; false if the position was invalid.</returns>
+	bool SetData(Vector2 worldPosition, ulong data);
+
+	/// <summary>
+	/// Sets a tile metadata at the specified world coordinates.
+	/// </summary>
+	/// <param name="worldX">The X coordinate in world space.</param>
+	/// <param name="worldY">The Y coordinate in world space.</param>
+	/// <param name="data">The data value to set.</param>
+	/// <returns>True if the tile metadata was set; false if the coordinates were invalid.</returns>
+	bool SetData(int worldX, int worldY, ulong data);
+
+	/// <summary>
+	/// Gets a tile metadata at the specified world position.
+	/// </summary>
+	/// <param name="worldPosition">The position in world coordinates.</param>
+	/// <returns>The tile metadata at the specified position.</returns>
+	ulong GetData(Vector2 worldPosition);
+
+	/// <summary>
+	/// Gets a tile metadata at the specified world coordinates.
+	/// </summary>
+	/// <param name="worldX">The X coordinate in world space.</param>
+	/// <param name="worldY">The Y coordinate in world space.</param>
+	/// <returns>The tile metadata at the specified coordinates.</returns>
+	ulong GetData(int worldX, int worldY);
+
+	/// <summary>
 	/// Renders the level using the provided rendering context, tile repository, and camera.
 	/// </summary>
 	/// <param name="rc">The rendering context.</param>

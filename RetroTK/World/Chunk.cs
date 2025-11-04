@@ -15,6 +15,11 @@ public class Chunk
 	/// </summary>
 	private readonly TileRef[,] _tiles;
 
+	/// <summary>
+	/// The two-dimensional array of metadata for this chunk.
+	/// </summary>
+	private readonly ulong[,] _data;
+
 	#endregion
 
 	#region Properties
@@ -39,7 +44,9 @@ public class Chunk
 			throw new ArgumentOutOfRangeException(nameof(size), "Chunk size must be at least 1");
 
 		_tiles = new TileRef[size, size];
-		// Initialize all tiles to Empty
+		_data = new ulong[size, size];
+
+		// Initialize all tiles to Empty.
 		Clear();
 	}
 
@@ -58,13 +65,15 @@ public class Chunk
 			throw new ArgumentException("Chunk size does not match tiles array dimensions", nameof(chunk));
 
 		_tiles = new TileRef[chunk.Size, chunk.Size];
+		_data = new ulong[chunk.Size, chunk.Size];
 
 		// Copy tiles from serializable chunk
-		for (int x = 0; x < chunk.Size; x++)
+		for (var x = 0; x < chunk.Size; x++)
 		{
-			for (int y = 0; y < chunk.Size; y++)
+			for (var y = 0; y < chunk.Size; y++)
 			{
 				_tiles[x, y] = chunk.Tiles[x, y];
+				_data[x, y] = chunk.Data[x, y];
 			}
 		}
 	}
@@ -81,20 +90,23 @@ public class Chunk
 	{
 		var size = Size;
 		var tiles = new TileRef[size, size];
+		var data = new ulong[size, size];
 
-		// Copy tiles to the serializable chunk
+		// Copy tiles to the serializable chunk.
 		for (int x = 0; x < size; x++)
 		{
 			for (int y = 0; y < size; y++)
 			{
 				tiles[x, y] = _tiles[x, y];
+				data[x, y] = _data[x, y];
 			}
 		}
 
 		return new SerializableChunk()
 		{
 			Size = size,
-			Tiles = tiles
+			Tiles = tiles,
+			Data = data,
 		};
 	}
 
@@ -151,6 +163,57 @@ public class Chunk
 	}
 
 	/// <summary>
+	/// Sets a tile metadata at the specified chunk position.
+	/// </summary>
+	/// <param name="position">The position in chunk coordinates.</param>
+	/// <param name="data">The data value to set.</param>
+	/// <returns>True if the tile metadata  was set; false if the position was invalid.</returns>
+	public bool SetData(Vector2 position, ulong data)
+	{
+		return SetData((int)position.X, (int)position.Y, data);
+	}
+
+	/// <summary>
+	/// Sets a tile metadata at the specified chunk coordinates.
+	/// </summary>
+	/// <param name="x">The X coordinate in chunk space.</param>
+	/// <param name="y">The Y coordinate in chunk space.</param>
+	/// <param name="data">The data value to set.</param>
+	/// <returns>True if the tile metadata was set; false if the coordinates were invalid.</returns>
+	public bool SetData(int x, int y, ulong data)
+	{
+		if (!IsInBounds(x, y))
+			return false;
+
+		_data[x, y] = data;
+		return true;
+	}
+
+	/// <summary>
+	/// Gets a tile metadata at the specified chunk position.
+	/// </summary>
+	/// <param name="position">The position in chunk coordinates.</param>
+	/// <returns>The tile metadata at the specified position.</returns>
+	public ulong GetData(Vector2 position)
+	{
+		return GetData((int)position.X, (int)position.Y);
+	}
+
+	/// <summary>
+	/// Gets a tile metadata at the specified world coordinates.
+	/// </summary>
+	/// <param name="x">The X coordinate in chunk space.</param>
+	/// <param name="y">The Y coordinate in chunk space.</param>
+	/// <returns>The tile metadata at the specified coordinates.</returns>
+	public ulong GetData(int x, int y)
+	{
+		if (!IsInBounds(x, y))
+			return 0;
+
+		return _data[x, y];
+	}
+
+	/// <summary>
 	/// Determines whether the specified coordinates are within the bounds of this chunk.
 	/// </summary>
 	/// <param name="x">The X coordinate to check.</param>
@@ -172,6 +235,7 @@ public class Chunk
 			for (int y = 0; y < size; y++)
 			{
 				_tiles[x, y] = TileRef.Empty;
+				_data[x, y] = 0;
 			}
 		}
 	}

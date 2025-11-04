@@ -245,24 +245,13 @@ public class Level : Disposable, ILevel
 		return chunk;
 	}
 
-	/// <summary>
-	/// Sets a tile at the specified world position.
-	/// </summary>
-	/// <param name="worldPosition">The position in world coordinates.</param>
-	/// <param name="tileId">The ID of the tile to set.</param>
-	/// <returns>True if the tile was set; false if the position was invalid.</returns>
+	/// <inheritdoc />
 	public bool SetTile(Vector2 worldPosition, int tileId)
 	{
 		return SetTile((int)worldPosition.X, (int)worldPosition.Y, tileId);
 	}
 
-	/// <summary>
-	/// Sets a tile at the specified world coordinates.
-	/// </summary>
-	/// <param name="worldX">The X coordinate in world space.</param>
-	/// <param name="worldY">The Y coordinate in world space.</param>
-	/// <param name="tileId">The ID of the tile to set.</param>
-	/// <returns>True if the tile was set; false if the coordinates were invalid.</returns>
+	/// <inheritdoc />
 	public bool SetTile(int worldX, int worldY, int tileId)
 	{
 		try
@@ -284,22 +273,13 @@ public class Level : Disposable, ILevel
 		}
 	}
 
-	/// <summary>
-	/// Gets a tile at the specified world position.
-	/// </summary>
-	/// <param name="worldPosition">The position in world coordinates.</param>
-	/// <returns>The tile reference at the specified position.</returns>
+	/// <inheritdoc />
 	public TileRef GetTile(Vector2 worldPosition)
 	{
 		return GetTile((int)worldPosition.X, (int)worldPosition.Y);
 	}
 
-	/// <summary>
-	/// Gets a tile at the specified world coordinates.
-	/// </summary>
-	/// <param name="worldX">The X coordinate in world space.</param>
-	/// <param name="worldY">The Y coordinate in world space.</param>
-	/// <returns>The tile reference at the specified coordinates.</returns>
+	/// <inheritdoc />
 	public TileRef GetTile(int worldX, int worldY)
 	{
 		var chunkPos = WorldToChunkCoordinates(worldX, worldY);
@@ -310,6 +290,53 @@ public class Level : Disposable, ILevel
 			return TileRef.Empty;
 
 		return chunk.GetTile(localPos.X, localPos.Y);
+	}
+
+	/// <inheritdoc/>
+	public bool SetData(Vector2 worldPosition, ulong data)
+	{
+		return SetData((int)worldPosition.X, (int)worldPosition.Y, data);
+	}
+
+	/// <inheritdoc/>
+	public bool SetData(int worldX, int worldY, ulong data)
+	{
+		try
+		{
+			var chunkPos = WorldToChunkCoordinates(worldX, worldY);
+			var localPos = WorldToLocalCoordinates(worldX, worldY);
+
+			var chunk = GetOrCreateChunk(chunkPos.X, chunkPos.Y);
+			bool result = chunk.SetData(localPos.X, localPos.Y, data);
+
+			if (result)
+				_dirtyChunks.Add(chunkPos);
+
+			return result;
+		}
+		catch (Exception)
+		{
+			return false;
+		}
+	}
+
+	/// <inheritdoc/>
+	public ulong GetData(Vector2 worldPosition)
+	{
+		return GetData((int)worldPosition.X, (int)worldPosition.Y);
+	}
+
+	/// <inheritdoc/>
+	public ulong GetData(int worldX, int worldY)
+	{
+		var chunkPos = WorldToChunkCoordinates(worldX, worldY);
+		var localPos = WorldToLocalCoordinates(worldX, worldY);
+
+		var chunk = GetChunk(chunkPos.X, chunkPos.Y);
+		if (chunk == null)
+			return 0;
+
+		return chunk.GetData(localPos.X, localPos.Y);
 	}
 
 	/// <summary>
