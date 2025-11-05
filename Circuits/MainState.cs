@@ -35,7 +35,8 @@ class MainState : GameState
 	private Camera _camera;
 	private TileRepo _tiles;
 	private ILevel _level;
-	private bool _isDraggingCamera;
+	private bool _isDraggingCamera = false;
+	private bool _isDraggingCursor = false;
 	private Vector2 _cameraDelta = Vector2.Zero;
 	private bool _cameraFastMove;
 
@@ -59,12 +60,10 @@ class MainState : GameState
 		_mapCursor = new MapCursor();
 
 		// Initializes UI elements for this state.
-		_cameraLabel = new Label(resources, rc, $"Camera:({(int)_camera.Position.X},{(int)_camera.Position.Y})",
-			new Vector2(0, 0), new RadialColor(5, 5, 5), new RadialColor(0, 0, 0));
+		_cameraLabel = new Label(resources, rc, $"Camera:({(int)_camera.Position.X},{(int)_camera.Position.Y})", new Vector2(0, 0), new RadialColor(5, 5, 5), new RadialColor(0, 0, 0));
 		UI.Add(_cameraLabel);
 
-		_mouseLabel = new Label(resources, rc, "Mouse:(0,0)",
-			new Vector2(0, 8), new RadialColor(5, 5, 5), new RadialColor(0, 0, 0));
+		_mouseLabel = new Label(resources, rc, "Mouse:(0,0)", new Vector2(0, 8), new RadialColor(5, 5, 5), new RadialColor(0, 0, 0));
 		UI.Add(_mouseLabel);
 
 		_sampleButton = new Button(resources, rc, ButtonStyle.Raised);
@@ -113,7 +112,7 @@ class MainState : GameState
 		_buttonClickSubscription?.Dispose();
 		_buttonClickSubscription = null;
 
-		// Save the level before unloading
+		// Save the level before unloading.
 		try
 		{
 			if (_level.HasUnsavedChanges)
@@ -284,9 +283,27 @@ class MainState : GameState
 			_camera.ScrollBy(-e.Delta);
 		}
 
-		// Update map cursor position
-		var worldPos = _camera.ScreenToWorld(e.Position).Floor();
-		var tilePos = (worldPos / TILE_SIZE).Floor();
+		// Get the tile position under the cursor.
+		var worldPos = _camera.ScreenToWorld(_mousePosition);
+
+		// Floor the division result, not the world position.
+		var tileX = (int)Math.Floor(worldPos.X / TILE_SIZE);
+		var tileY = (int)Math.Floor(worldPos.Y / TILE_SIZE);
+
+		var tilePos = new Vector2(tileX, tileY);
+
+		if (_isDraggingCursor)
+		{
+			// Example: Toggle between grass and water when clicking.
+			var currentTile = _level.GetTile(tileX, tileY);
+			var newTileId = currentTile.IsEmpty || currentTile.TileId == TileRepo.DIRT_ID
+				? TileRepo.GRASS_ID
+				: TileRepo.ROCK_ID;
+
+			_level.SetTile(tileX, tileY, newTileId);
+		}
+
+		// Update map cursor position.
 		_mapCursor.MoveTo(tilePos * TILE_SIZE);
 
 		return base.MouseMove(e);
@@ -305,27 +322,14 @@ class MainState : GameState
 			return true;
 		}
 
-		if (e.Button == MouseButton.Right)
+		if (e.Button == MouseButton.Middle)
 		{
 			_isDraggingCamera = true;
 			return true;
 		}
 		else if (e.Button == MouseButton.Left)
 		{
-			// Get the tile position under the cursor.
-			var worldPos = _camera.ScreenToWorld(_mousePosition);
-
-			// Floor the division result, not the world position.
-			var tileX = (int)Math.Floor(worldPos.X / TILE_SIZE);
-			var tileY = (int)Math.Floor(worldPos.Y / TILE_SIZE);
-
-			// Example: Toggle between grass and water when clicking.
-			var currentTile = _level.GetTile(tileX, tileY);
-			var newTileId = currentTile.IsEmpty || currentTile.TileId == TileRepo.DIRT_ID
-				? TileRepo.GRASS_ID
-				: TileRepo.ROCK_ID;
-
-			_level.SetTile(tileX, tileY, newTileId);
+			_isDraggingCursor = true;
 			return true;
 		}
 
@@ -344,9 +348,14 @@ class MainState : GameState
 			return true;
 		}
 
-		if (e.Button == MouseButton.Right)
+		if (e.Button == MouseButton.Middle)
 		{
 			_isDraggingCamera = false;
+			return true;
+		}
+		else if (e.Button == MouseButton.Left)
+		{
+			_isDraggingCursor = false;
 			return true;
 		}
 
